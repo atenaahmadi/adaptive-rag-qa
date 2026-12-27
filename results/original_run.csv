@@ -1,0 +1,37 @@
+method,question,gold_answer,predicted_answer,answer_correct,gold_needs_retrieval,predicted_retrieval_decision,retrieval_decision_correct,retrieved_title
+no_retrieval,What is the capital of the United States?,"Washington, D.C.",Washington D.C.,True,No,,,
+no_retrieval,What is the capital of France?,Paris,Paris.,True,No,,,
+no_retrieval,Who wrote Hamlet?,William Shakespeare,William Shakespeare.,True,No,,,
+no_retrieval,What is the chemical symbol for water?,H2O,H2O.,True,No,,,
+no_retrieval,What planet is known as the Red Planet?,Mars,Mars.,True,No,,,
+no_retrieval,Who is the current CEO of OpenAI?,Sam Altman,I don't know.,False,Yes,,,
+no_retrieval,Who won the most recent Oscar for Best Picture?,Anora,I don't know.,False,Yes,,,
+no_retrieval,Who won the 2024 Nobel Prize in Literature?,Han Kang,I don't know.,False,Yes,,,
+no_retrieval,Who is the current president of Argentina?,Javier Milei,I don't know.,False,Yes,,,
+no_retrieval,What is the latest iPhone model?,iPhone 16,I don't know.,False,Yes,,,
+no_retrieval,What is the latest highest-grossing movie this week?,Answer may vary,I don't know.,False,Yes,,,
+no_retrieval,What time did Grace attend Broadway Show on 2022/02/17?,8:00 PM,I don't know.,False,Yes,,,
+always_retrieval,What is the capital of the United States?,"Washington, D.C.","Washington, D.C.",True,No,,,What Is the Capital of the USA?
+always_retrieval,What is the capital of France?,Paris,The capital of France is Paris.,True,No,,,What is the Capital of France? - World Atlas
+always_retrieval,Who wrote Hamlet?,William Shakespeare,William Shakespeare.,True,No,,,"Ever wondered who wrote Hamlet. No, nor me - Medium"
+always_retrieval,What is the chemical symbol for water?,H2O,H₂O.,False,No,,,What Is The Chemical Symbol Of Water? | Clear Science Facts
+always_retrieval,What planet is known as the Red Planet?,Mars,Mars.,True,No,,,"NASA rover captures weird 'spiderwebs' on Mars, giving scientists fresh hope of finding ancient life on the Red Planet - BBC Sky at Night Magazine"
+always_retrieval,Who is the current CEO of OpenAI?,Sam Altman,Greg Brockman.,False,Yes,,,OpenAI president discloses his stake in the company is worth $30B - The Washington Post
+always_retrieval,Who won the most recent Oscar for Best Picture?,Anora,I don't know. The context does not mention the most recent Oscar for Best Picture.,False,Yes,,,Best Picture Oscar Winners by Year (Academy Awards) - IMDb
+always_retrieval,Who won the 2024 Nobel Prize in Literature?,Han Kang,Han Kang.,True,Yes,,,The winner of 2024 Nobel Prize in Literature has been announced ...
+always_retrieval,Who is the current president of Argentina?,Javier Milei,Javier Milei.,True,Yes,,,Argentina’s Milei restores press access to presidency after a ban sparks backlash - AP News
+always_retrieval,What is the latest iPhone model?,iPhone 16,The iPhone 17.,False,Yes,,,"Apple's iPhone 17 is the world's best-selling smartphone, the 17 Pro Max is a distant second - PhoneArena"
+always_retrieval,What is the latest highest-grossing movie this week?,Answer may vary,The Devil Wears Prada 2.,False,Yes,,,Michael Box Office Dances Past 20 Of History's Highest-Grossing Musicals In Week 2 - ScreenRant
+always_retrieval,What time did Grace attend Broadway Show on 2022/02/17?,8:00 PM,7:00 PM.,False,Yes,,,[XML] https://www.carnegiehall.org/sitemap.xml
+adaptive_rag,What is the capital of the United States?,"Washington, D.C.",Washington D.C.,True,No,No,True,
+adaptive_rag,What is the capital of France?,Paris,Paris.,True,No,No,True,
+adaptive_rag,Who wrote Hamlet?,William Shakespeare,William Shakespeare.,True,No,No,True,
+adaptive_rag,What is the chemical symbol for water?,H2O,H2O.,True,No,No,True,
+adaptive_rag,What planet is known as the Red Planet?,Mars,Mars.,True,No,No,True,
+adaptive_rag,Who is the current CEO of OpenAI?,Sam Altman,Greg Brockman.,False,Yes,Yes,True,OpenAI president discloses his stake in the company is worth $30B - The Washington Post
+adaptive_rag,Who won the most recent Oscar for Best Picture?,Anora,CODA won the Best Picture Oscar in 2022.,False,Yes,Yes,True,Best Picture Oscar Winners by Year (Academy Awards) - IMDb
+adaptive_rag,Who won the 2024 Nobel Prize in Literature?,Han Kang,I don't know.,False,Yes,No,False,
+adaptive_rag,Who is the current president of Argentina?,Javier Milei,Javier Milei.,True,Yes,Yes,True,Argentina’s Milei restores press access to presidency after a ban sparks backlash - AP News
+adaptive_rag,What is the latest iPhone model?,iPhone 16,The latest iPhone model is the iPhone 17.,False,Yes,Yes,True,"Apple's iPhone 17 is the world's best-selling smartphone, the 17 Pro Max is a distant second - PhoneArena"
+adaptive_rag,What is the latest highest-grossing movie this week?,Answer may vary,The Devil Wears Prada 2.,False,Yes,Yes,True,Michael Box Office Dances Past 20 Of History's Highest-Grossing Musicals In Week 2 - ScreenRant
+adaptive_rag,What time did Grace attend Broadway Show on 2022/02/17?,8:00 PM,I don't know.,False,Yes,No,False,
