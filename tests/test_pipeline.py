@@ -19,7 +19,7 @@ def fake_retriever(question):
 
 def test_few_shot_examples_do_not_leak_evaluation_questions():
     examples = {normalize(q) for q, _ in prompts.FEW_SHOT}
-    assert not examples & {normalize(item["question"]) for item in DATASET + load_dataset(DATA / "pilot_dataset.json")}
+    assert not examples & {normalize(item["question"]) for item in DATASET}
 
 
 def test_adaptive_routes_on_decision():

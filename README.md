@@ -1,6 +1,8 @@
 # Adaptive RAG for Short-form Open-Domain QA
 
-Deciding **when** to retrieve: a small course implementation (NLP) inspired by
+[![tests](https://github.com/atenaahmadi/adaptive-rag-qa/actions/workflows/tests.yml/badge.svg)](https://github.com/atenaahmadi/adaptive-rag-qa/actions/workflows/tests.yml)
+
+Deciding **when** to retrieve: an NLP course project inspired by
 [RetrievalQA](https://aclanthology.org/2024.findings-acl.415) (Zhang, Fang and Chen, Findings of ACL 2024)
 and its Time-Aware Adaptive Retrieval (TA-ARE) prompt.
 
@@ -42,7 +44,7 @@ Reported for the final course version on these 30 questions: `llama-3.1-8b-insta
 
 Adaptive retrieval sent about 36% less context than always retrieving, at a similar accuracy.
 
-How to read these numbers:
+Notes on these numbers:
 
 - That version had a hand-written rule forcing "No" for 4 of the questions, which helps both routing accuracy
   and token savings. The current code removes it.
@@ -50,10 +52,6 @@ How to read these numbers:
 - The reference answer for the publication date was wrong at the time (corrected since).
 - Groq has since retired that model. The current code (default `openai/gpt-oss-20b`) has not been benchmarked,
   and the raw outputs of this run are not included.
-
-An earlier 12-question pilot is kept in [`data/pilot_dataset.json`](data/pilot_dataset.json) and
-[`results/original_run.csv`](results/original_run.csv). In it, search snippets sometimes made answers worse
-(wrong CEO of OpenAI, an old Best Picture winner).
 
 ## Limitations
 
