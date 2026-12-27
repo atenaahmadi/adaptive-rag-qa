@@ -20,9 +20,22 @@ adaptive-rag              # evaluate on data/dataset.json
 adaptive-rag --question "Who is the current president of Argentina?"
 ```
 
-## Original run
+## Dataset and evaluation
 
-Recorded with `llama-3.1-8b-instant` on 12 questions ([raw results](results/original_run.csv)):
+[`data/dataset.json`](data/dataset.json): 30 NLP questions, split between stable textbook concepts
+(no retrieval needed) and specific facts such as ACL 2024/2025 award papers (retrieval needed).
+
+- **Answer accuracy:** the language model judges whether the prediction is equivalent to a reference answer.
+  Each verdict is saved next to the prediction for manual checking.
+- **Routing accuracy:** the adaptive decision compared with the dataset label.
+- **Average context tokens:** the cost of retrieval for each strategy.
+
+This setup has not been benchmarked yet.
+
+## Pilot run
+
+An earlier version on 12 other questions ([dataset](data/pilot_dataset.json), [raw results](results/original_run.csv)),
+with `llama-3.1-8b-instant` (since retired by Groq; the default is now `openai/gpt-oss-20b`) and string matching:
 
 | Strategy | Answer accuracy | Routing accuracy |
 |---|---:|---:|
@@ -30,25 +43,16 @@ Recorded with `llama-3.1-8b-instant` on 12 questions ([raw results](results/orig
 | Always retrieval | 50.0% | |
 | Adaptive | 50.0% | 83.3% |
 
-**Read these numbers with caution.** They come from an earlier version of the code:
+**These numbers are not evidence of generalization:** 8 of the 12 questions appeared, identically or nearly so,
+among the few-shot examples, and a hand-written rule forced "No" for the five common-knowledge questions.
+The current code removes both.
 
-- 8 of the 12 evaluation questions appeared, identically or nearly so, among the few-shot examples.
-- A hand-written rule forced "No" for the five common-knowledge questions.
-- The matcher rejected `H₂O` for `H2O`, and some reference answers were already out of date.
-
-So the routing accuracy is **not** evidence of generalization. The current code removes the leaking
-examples and the rule, fixes the matcher and updates the reference answers (as of December 2026).
-Groq has since retired that model, so the default is now `openai/gpt-oss-20b`.
-The new setup has not been benchmarked yet.
-
-## Observed failure mode
-
-Retrieval can make things worse: in the original run, search snippets led the model to name the
-wrong CEO of OpenAI and an old Best Picture winner.
+In that run retrieval could also make things worse: search snippets led the model to name the wrong
+CEO of OpenAI and an old Best Picture winner.
 
 ## Limitations
 
-- 12 questions are far too few for conclusions; the full RetrievalQA benchmark has 1,271.
-- Matching is string based.
-- Answers to time-sensitive questions change, so reference answers need maintenance.
-- One question refers to private information that web search cannot answer.
+- 30 questions are too few for firm conclusions; the full RetrievalQA benchmark has 1,271.
+- The judge is the same model that answers, so its verdicts should be spot-checked.
+- Some award questions share words with the expected paper title, which makes them easier.
+- Reference answers to time-sensitive questions need maintenance.

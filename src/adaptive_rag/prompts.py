@@ -58,3 +58,16 @@ Context:
 {context}
 
 Answer:"""
+
+
+def judge_prompt(accepted: list[str], predicted: str) -> str:
+    return f"""You are evaluating short-answer question answering.
+
+Decide whether the predicted answer is semantically equivalent to any of the gold answers.
+Accept minor wording differences, abbreviations, and extra explanatory text if the core answer matches.
+Return only True or False.
+
+Gold answers: {" OR ".join(accepted)}
+Predicted answer: {predicted}
+
+Equivalent:"""

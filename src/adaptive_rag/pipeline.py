@@ -22,14 +22,15 @@ def needs_retrieval(question: str, llm: LLM) -> str:
 
 def no_retrieval(question: str, llm: LLM, retriever: Retriever) -> dict:
     return {"answer": llm(prompts.direct_answer_prompt(question)),
-            "decision": None, "retrieved_title": None}
+            "decision": None, "retrieved_title": None, "context": ""}
 
 
 def always_retrieval(question: str, llm: LLM, retriever: Retriever) -> dict:
     found = retriever(question)
     context = found.get("context", "")
     answer = llm(prompts.context_answer_prompt(question, context)) if context else "I don't know"
-    return {"answer": answer, "decision": None, "retrieved_title": found.get("title")}
+    return {"answer": answer, "decision": None, "retrieved_title": found.get("title"),
+            "context": context}
 
 
 def adaptive(question: str, llm: LLM, retriever: Retriever) -> dict:

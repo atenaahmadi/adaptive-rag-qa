@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Time-aware adaptive retrieval-augmented generation for short-form QA"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["groq", "tavily-python", "python-dotenv", "pandas"]
+dependencies = ["groq", "tavily-python", "python-dotenv", "pandas", "tiktoken"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
