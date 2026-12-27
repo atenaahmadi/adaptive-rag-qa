@@ -30,25 +30,30 @@ adaptive-rag --question "Who is the current president of Argentina?"
 - **Routing accuracy:** the adaptive decision compared with the dataset label.
 - **Average context tokens:** the cost of retrieval for each strategy.
 
-This setup has not been benchmarked yet.
+## Course results
 
-## Pilot run
+Reported for the final course version on these 30 questions: `llama-3.1-8b-instant`, Tavily search, LLM judge.
 
-An earlier version on 12 other questions ([dataset](data/pilot_dataset.json), [raw results](results/original_run.csv)),
-with `llama-3.1-8b-instant` (since retired by Groq; the default is now `openai/gpt-oss-20b`) and string matching:
+| Strategy | Answer accuracy | Avg. context tokens | Routing accuracy |
+|---|---:|---:|---:|
+| No retrieval | 46.7% | 0 | |
+| Always retrieval | 83.3% | 275.2 | |
+| Adaptive | 86.7% | 177.4 | 86.7% |
 
-| Strategy | Answer accuracy | Routing accuracy |
-|---|---:|---:|
-| No retrieval | 41.7% | |
-| Always retrieval | 50.0% | |
-| Adaptive | 50.0% | 83.3% |
+Adaptive retrieval sent about 36% less context than always retrieving, at a similar accuracy.
 
-**These numbers are not evidence of generalization:** 8 of the 12 questions appeared, identically or nearly so,
-among the few-shot examples, and a hand-written rule forced "No" for the five common-knowledge questions.
-The current code removes both.
+How to read these numbers:
 
-In that run retrieval could also make things worse: search snippets led the model to name the wrong
-CEO of OpenAI and an old Best Picture winner.
+- That version had a hand-written rule forcing "No" for 4 of the questions, which helps both routing accuracy
+  and token savings. The current code removes it.
+- The gap between 86.7% and 83.3% is a single question, so it does not show that adaptive retrieval is more accurate.
+- The reference answer for the publication date was wrong at the time (corrected since).
+- Groq has since retired that model. The current code (default `openai/gpt-oss-20b`) has not been benchmarked,
+  and the raw outputs of this run are not included.
+
+An earlier 12-question pilot is kept in [`data/pilot_dataset.json`](data/pilot_dataset.json) and
+[`results/original_run.csv`](results/original_run.csv). In it, search snippets sometimes made answers worse
+(wrong CEO of OpenAI, an old Best Picture winner).
 
 ## Limitations
 
